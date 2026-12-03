@@ -25,6 +25,9 @@ header {
     height: 600px;
     width: 700px
  }
+.imag-drone-pg {
+   float: right; 
+}
  footer {
     display: block;
     padding: 20px;
