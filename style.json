@@ -81,7 +81,7 @@
       "id": "background",
       "type": "background",
       "layout": {"visibility": "visible"},
-      "paint": {"background-color": "rgba(128, 128, 128, 1)"}
+      "paint": {"background-color": "#383838"}
     },
     {
       "id": "boundary",
