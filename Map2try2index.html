@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title> PG PM 2.5 VALUES </title>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@6.15.0/dist/maplibre-gl.css">
+</head>
+<body>
+
+<script src="https://cdn.jsdelivr.net/npm/@turf/turf@7.4.0/turf.min.js"></script>
+
+  
+	<style> body { margin: 0; } 
+		#legend { position: absolute; left: 10px; bottom: 30px;
+			width: 220px; padding: 8px; background: white;  z-index: 10; }
+		#legend p { font-size: 11px; margin: 6px 0 0; } 
+		#controls { position: absolute; right: 10px; bottom: 30px; z-index: 10; } 
+		#map { position: absolute; inset: 0; } 
+        h2, h4 {text-align: center};
+	</style>
+
+<div class="map-overlay top">
+    <div class="map-overlay-inner">
+      
+        <h2>PM 2.5 Air Pollution in BC </h2>
+      <h4>Particulate Matter 2.5 (2010-2026)</h4>
+        <label id="year" for="slider"></label>
+        <input id="slider" type="range" min="2010" max="2026" step="1" value="2010" />
+    </div>
+</div>
+
+  
+  <div id="mapid" style="width: 650px; height: 700px;"></div>
+
+  <script type="module">
+
+    import * as maplibregl from 'https://cdn.jsdelivr.net/npm/maplibre-gl@6.15.0/dist/maplibre-gl.mjs';
+
+    const map = new maplibregl.Map({
+      container: 'mapid',                 
+      center: [-122.745, 54.5],    // [longitude, latitude]
+      zoom: 4.5,
+      style: 'https://tiles.openfreemap.org/styles/positron'   // a ready-made style from OpenFreeMap
+    });
+
+    //adding BC industry points data from github 
+    const url = 'https://raw.githubusercontent.com/h4rdworking/472-Final-Project/refs/heads/main/GEOS_472_Industry_points_projected.geojson'
+
+
+    
+      const industryMarkerPaint = {
+        // borrowed from treeMarkerPaint activity 
+        'circle-radius': ['interpolate', ['linear'], ['zoom'], 13, 4, 17, 6],
+     
+        'circle-color': ['match', ['get', 'Year'], //want 'Company Name' instad of 'Year' but it doesn't work. 
+                        // '2012', '#1b7837', //not binary answers 
+                         '2023', '#762a83', //purple?
+                        // '#999999',
+                        '#622A0F'],//dark brown
+        'circle-opacity': 0.2
+      };
+    
+
+    
+   const yearPM = {
+        '2010': [138, 39],//
+        '2011': [63, 60],//
+        '2012': [77,70],//
+        '2013': [88,50],//
+        '2014': [102, 40],//
+        '2015': [89, 50],//
+        '2016': [84, 50],//
+        '2017': [115, 60],//
+        '2018': [163, 80],//
+        '2019': [103, 70],//item 0 has very little data for that year, potentially skewing the data. 
+        '2020': [75, 63],//
+        '2021': [91, 48],//
+        '2022': [69, 58],//
+        '2023': [132, 51],//
+        '2024': [92, 44],//
+        '2025': [93, 48],//
+        '2026': [69, 50] 
+      };
+    window.map = map;
+    
+    map.on('load', function () {
+
+      map.on('click', 'industry-points', onEachIndustry);
+      // activates click on industry points with pop-up 
+      function onEachIndustry(e) {
+        const industry = e.features[0].properties;
+        if (industry['Company Name']) {
+          const popup = new maplibregl.Popup();
+          popup.setLngLat(e.lngLat);
+          popup.setText(`Company Name: ${industry['Company Name']}  Total CO2 Fossil: ${industry['Total CO2 fossil']} Grand Total Emissions Excluding CO2Bio: ${industry['Grand Total Emissions excl CO2Bio']}`); 
+          //COMPANY NAME, name with space requires ['x'] special format. 
+         // popup.setText(industry['Facility Name']);
+          popup.addTo(map);
+
+        }
+      };
+      
+        map.addSource('industry', {
+          type: 'geojson',
+          data: url,
+          attribution: 'BC Data Catalogue: Industry Data Points '
+        });
+        map.addLayer({
+          id: 'industry-points',
+          type: 'circle',
+          source: 'industry',
+          paint: industryMarkerPaint
+        });
+      
+      const PGmarker = new maplibregl.Marker();
+      PGmarker.setLngLat([-122.745, 53.913]);//PG
+      PGmarker.addTo(map);
+
+      const VANmarker = new maplibregl.Marker();
+      VANmarker.setLngLat([-122.745, 49.413]);//van
+      VANmarker.addTo(map);
+      
+      const PGpoint = turf.point([-122.745, 53.913]); //prince george 
+      const VANpoint = turf.point([-122.745, 49.413]); //vancouver
+        // Open the console under the code to read the point's <GeoJSON class=""></GeoJSON>
+
+        console.log(PGpoint);
+        console.log(VANpoint);
+        // point is GeoJSON, this code is borrowed from day 15 class activity 
+        map.addSource('PGpoint', {
+          type: 'geojson',
+          data: PGpoint
+        });
+        map.addLayer({
+          id: 'PGpoint-circle',
+          type: 'circle',
+          source: 'PGpoint',
+          paint: { 'circle-radius': yearPM['2010'][0], //calls first item in array 
+                   'circle-color': '#c30010',
+                   'circle-opacity': 0.5},
+        });
+        map.addSource('VANpoint', {
+          type: 'geojson',
+          data: VANpoint //data must match id name 
+        });
+        map.addLayer({
+          id: 'VANpoint-circle',
+          type: 'circle',
+          source: 'VANpoint',
+          paint: { 'circle-radius': yearPM['2010'][1], 
+                   'circle-color': '#c30010',
+                   'circle-opacity': 0.3},//vancouver is less saturated colour because it has a lower pm value. is this misleading? 
+        });
+      
+      const yearSlider = document.getElementById('slider');//slider applies to both points 
+      const yearLabel = document.getElementById('year');
+
+      yearLabel.textContent = yearSlider.value;
+
+      function filterYear(selectedYear) {
+        yearLabel.textContent = selectedYear;
+        const newRadius = yearPM[selectedYear] || [55,55]; //requires a # here to start? even though # is not true to data 
+        map.setPaintProperty('PGpoint-circle', 'circle-radius', newRadius[0]);
+        map.setPaintProperty('VANpoint-circle', 'circle-radius', newRadius[1]);
+    }
+    
+      	yearSlider.addEventListener('input',function(e) {
+            filterYear(e.target.value);
+			const year = Number(yearSlider.value);         
+       
+        });
+    });
+  </script>
+
+</body>
+</html>
