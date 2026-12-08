@@ -2,6 +2,7 @@
 <html>
 <head>
   <meta charset="utf-8">
+  <title>Air Quality and Asthma Rates</title>
   <link href="https://cdn.jsdelivr.net/npm/maplibre-gl@6.15.0/dist/maplibre-gl.css" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/@turf/turf@7.4.0/turf.min.js"></script>
   <style> body { margin: 0; } 
@@ -21,8 +22,8 @@
   #legend {
     position: fixed;
     left: 10px;
-	top: 10px;
-    margin-top: 10px;
+    top: 10px;
+    margin-top: 0px;
     margin-left: 0px;
     background-color:rgba(254, 255, 252, 0.8);
     box-shadow: 0 0 0 2px rgb(0 0 0 / 10%);
@@ -46,18 +47,16 @@
     <div class="map-overlay-inner">
         <h2>Year</h2>
         <label id="month" for="slider"></label>
-        <input id="slider" type="range" min="0" max="10" step="1" value="0" />
+        <input id="slider" type="range" min="2002" max="2020" step="2" value="2002" />
     </div>
-     <div id="title">
-      PM2.5 and Asthma rates from 2002-2020
     <div id="legend">
       <div> Asthma incidence rates per 1000</div>
-      <div><span style="width: 20px; height: 15px; background-color: #fee5d970;  margin-right: 2px; display: inline-block"></span> 1.6 - 3.92</div>
+      <div><span style="width: 20px; height: 15px; background-color: #fee5d970;  margin-right: 2px; display: inline-block"></span> 1.60 - 3.92</div>
       <div><span style="width: 20px; height: 15px; background-color: #fcae9170;  margin-right: 2px; display: inline-block"></span> 3.93 - 6.24</div>
       <div><span style="width: 20px; height: 15px; background-color: #fb6a4a70;  margin-right: 2px; display: inline-block"></span> 6.25 - 8.56</div>
       <div><span style="width: 20px; height: 15px; background-color: #de2d2670;  margin-right: 2px; display: inline-block"></span> 8.57 - 10.88</div>
       <div><span style="width: 20px; height: 15px; background-color: #a50f1570;  margin-right: 2px; display: inline-block"></span> 10.89 - 13.20 </div>
-      <div><span style="width: 20px; height: 15px; background-color: #730a0f70;  margin-right: 2px; display: inline-block"></span> 13.21 - 15.5</div>
+      <div><span style="width: 20px; height: 15px; background-color: #730a0f70;  margin-right: 2px; display: inline-block"></span> 13.21 - 15.50</div>
     <div class = "year-slider">
         <h2> Year (2002-2020)</h2>
         <label id = "2002" for = "slider"></label>
@@ -72,13 +71,152 @@
     maplibregl.addProtocol('pmtiles', protocol.tile);
     const map = new maplibregl.Map({
         container: 'map',                 
-        center: [-124.8, 54.8],    // longitude, latitude
-        zoom: 4,
-        style: 'https://h4rdworking.github.io/472-Final-Project/style.json'
+        center: [-126.1, 54.8],    // longitude, latitude
+        zoom: 4.6,
+        style: 'http://localhost:8000/style.json',
         });
 
     window.map = map;
+
+    /* const CHSA_layer_array = [
+    {field: '2002'},
+    {field: '2004'},
+    {field: '2006'},
+    {field: '2008'},
+    {field: '2010'},
+    {field: '2012'},
+    {field: '2014'},
+    {field: '2016'},
+    {field: '2018'},
+    {field: '2020'},
+    ]; */
+
+  map.on('load', function () {
+
+    map.addLayer({
+      id: "2018",
+      type: "raster",
+      source: "AQ_2018",
+      paint: {
+        'raster-opacity': ["interpolate", ["linear"], ["zoom"], 8, 0, 11, 0]
+      }},
+    "aeroway-area");
+
+    map.addLayer({
+      id: "2016",
+      type: "raster",
+      source: "AQ_2016",
+      paint: {
+        'raster-opacity': ["interpolate", ["linear"], ["zoom"], 8, 0, 11, 0]
+      }},
+    "aeroway-area");
     
+    map.addLayer({
+      id: "2014",
+      type: "raster",
+      source: "AQ_2014",
+      paint: {
+        'raster-opacity': ["interpolate", ["linear"], ["zoom"], 8, 0, 11, 0]
+      }},
+    "aeroway-area");
+    
+    map.addLayer({
+      id: "2012",
+      type: "raster",
+      source: "AQ_2012",
+      paint: {
+        'raster-opacity': ["interpolate", ["linear"], ["zoom"], 8, 0, 11, 0]
+      }},
+    "aeroway-area");
+    
+    map.addLayer({
+      id: "2010",
+      type: "raster",
+      source: "AQ_2010",
+      paint: {
+        'raster-opacity': ["interpolate", ["linear"], ["zoom"], 8, 0, 11, 0]
+      }},
+    "aeroway-area");
+
+    map.addLayer({
+      id: "2008",
+      type: "raster",
+      source: "AQ_2008",
+      paint: {
+        'raster-opacity': ["interpolate", ["linear"], ["zoom"], 8, 0, 11, 0]
+      }},
+    "aeroway-area");
+
+    map.addLayer({
+      id: "2006",
+      type: "raster",
+      source: "AQ_2006",
+      paint: {
+        'raster-opacity': ["interpolate", ["linear"], ["zoom"], 8, 0, 11, 0]
+      }},
+    "aeroway-area");
+
+    map.addLayer({
+      id: "2004",
+      type: "raster",
+      source: "AQ_2004",
+      paint: {
+        'raster-opacity': ["interpolate", ["linear"], ["zoom"], 8, 0, 11, 0]
+      }},
+    "aeroway-area");
+
+    map.addLayer({
+      id: "2002",
+      type: "raster",
+      source: "AQ_2002",
+      paint: {
+        'raster-opacity': ["interpolate", ["linear"], ["zoom"], 8, 1, 11, 0.2]
+      }},
+    "aeroway-area");
+
+    map.addLayer({
+      id: "CHSA_pls",
+      type: "fill",
+      source: "CHSA",
+      'source-layer': "CHSA_joined",
+      paint: {
+        "fill-color": symbolizeIntendedField('2002'),
+        "fill-opacity": ["case", ["has", "2001"], 1, 0],
+        "fill-layer-opacity": 0.3}},
+    "aeroway-area");
+
+    function symbolizeIntendedField(field) {
+      return [
+          "step",
+          ["get", field],
+          "rgba(230, 230, 230, 0.1)",
+          1,
+          '#fee5d9',
+          3.92,
+          "#fcae91",
+          6.24,
+          "#fb6a4a",
+          8.56,
+          "#de2d26",
+          10.88,
+          "#a50f15",
+          13.2,
+          "#730a0f"
+        ]
+    }
+
+const timeslider = document.getElementById('slider');
+
+timeslider.addEventListener('input', () => {
+    console.log("something's happening"); // NOTHING'S HAPPENING - not logging
+    const year = String(timeslider.value);
+    // const currentYear = CHSA_layer_array[year];
+    map.setPaintProperty(
+      'CHSA_pls',
+      'fill-color',
+      symbolizeIntendedField(year))
+    }) 
+  })
    
     </script>
 </body>
