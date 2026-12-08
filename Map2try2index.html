@@ -96,7 +96,11 @@
         if (industry['Company Name']) {
           const popup = new maplibregl.Popup();
           popup.setLngLat(e.lngLat);
-          popup.setText(`Company Name: ${industry['Company Name']}  Total CO2 Fossil: ${industry['Total CO2 fossil']} Grand Total Emissions Excluding CO2Bio: ${industry['Grand Total Emissions excl CO2Bio']}`); 
+          popup.setText(
+		  `Year: ${industry['Year']}
+		  Company Name: ${industry['Company Name']}  
+		  Total CO2 Fossil: ${industry['Total CO2 fossil']} 
+		  Grand Total Emissions Excluding CO2Bio: ${industry['Grand Total Emissions excl CO2Bio']}`); 
           //COMPANY NAME, name with space requires ['x'] special format. 
          // popup.setText(industry['Facility Name']);
           popup.addTo(map);
