@@ -49,8 +49,14 @@
     margin-bottom: -3px;
   }
   p {
-    margin-bottom: 0px;
-  }
+      margin-bottom: 0px;
+      margin-top: 0px;
+    }
+    .bar {
+        height: 10px;
+        width: 100%;
+        background: linear-gradient(to right, #ffffff, #000000);
+    }
    </style>
 </head>
 <body>
@@ -63,6 +69,9 @@
       <div><span style="width: 20px; height: 15px; background-color: #de2d2670;  margin-right: 2px; display: inline-block"></span> 8.57 - 10.88</div>
       <div><span style="width: 20px; height: 15px; background-color: #a50f1570;  margin-right: 2px; display: inline-block"></span> 10.89 - 13.20 </div>
       <div><span style="width: 20px; height: 15px; background-color: #730a0f70;  margin-right: 2px; display: inline-block"></span> 13.21 - 15.50</div>
+		<div>PM2.5 (μg/m³)</div>
+      <div class="bar"></div>
+      <div><p style="white-space: pre-wrap;">2.1                                         15</p></div>
     <div class = "year-slider">
         <h2> Year (2002-2020)</h2>
         <label id = "dataYear" for = "slider"></label>
