@@ -5,7 +5,6 @@
   <title>Air Quality and Asthma Rates</title>
   <link href="https://cdn.jsdelivr.net/npm/maplibre-gl@6.15.0/dist/maplibre-gl.css" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/@turf/turf@7.4.0/turf.min.js"></script>
-  <script src="https://unpkg.com/maplibre-contour@0.1.0/dist/index.min.js"></script>
   <style> body { margin: 0; } 
   #map { position: relative; width: 100%; height: 100vh; inset: 0; } 
     .year-slider { 
@@ -20,6 +19,17 @@
       font-family: "Trebuchet MS";
       z-index: 1000;
 		} 
+    #dataYear {
+      position: relative;
+      bottom: 15px;
+      left: 0px;
+      font-size: 0.8rem;
+      font-family: "Trebuchet MS";
+    }
+    #slider {
+      width: 100%;
+      margin: 0;
+    }
   #legend {
     position: fixed;
     left: 10px;
@@ -55,7 +65,7 @@
       <div><span style="width: 20px; height: 15px; background-color: #730a0f70;  margin-right: 2px; display: inline-block"></span> 13.21 - 15.50</div>
     <div class = "year-slider">
         <h2> Year (2002-2020)</h2>
-        <label id = "2002" for = "slider"></label>
+        <label id = "dataYear" for = "slider"></label>
         <input id = "slider" type = "range" min = "2002" max = "2020" step = "2" value = "2002" />
     </div>
 </div>
@@ -76,6 +86,9 @@
 
   map.on('load', function () {
 
+  const label = document.getElementById('dataYear');
+  label.textContent = '2002'; 
+  
     map.addLayer({
       id: "2020",
       type: "raster",
@@ -199,12 +212,11 @@
 
 const timeslider = document.getElementById('slider');
 
-console.log('do I make it here?'); // YES
-console.log(timeslider);
-
 timeslider.addEventListener('input', () => {
-  const slider_year = timeslider.value
+  const slider_year = timeslider.value;
+  const label = document.getElementById('dataYear');
   const year = String(timeslider.value);
+    label.textContent = year; 
     map.setPaintProperty(
       'CHSA_pls',
       'fill-color',
