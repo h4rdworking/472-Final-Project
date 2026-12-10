@@ -25,6 +25,36 @@
     "pg-land-use": {
       "type": "geojson",
       "data": "https://h4rdworking.github.io/472-Final-Project/PG_future_landuse.geojson"
+    },
+    "pg-commercial": {
+      "type": "geojson",
+      "data": "https://h4rdworking.github.io/472-Final-Project/commercial.geojson"
+    },
+    "pg-industrial": {
+      "type": "geojson",
+      "data": "https://h4rdworking.github.io/472-Final-Project/industrial_only.geojson"
+    },
+    "pg-residential": {
+      "type": "geojson",
+      "data": "https://h4rdworking.github.io/472-Final-Project/neighbourhoods.geojson"
+    },
+    "pg-rural": {
+      "type": "geojson",
+      "data": "https://h4rdworking.github.io/472-Final-Project/rural.geojson"
+    },
+    "elevation-tiles": {
+      "type": "raster-dem",
+      "tiles": [
+        "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"
+      ],
+      "minzoom": 0,
+      "maxzoom": 14,
+      "tileSize": 512,
+      "encoding": "terrarium"
+    },
+    "pg-other": {
+      "type": "geojson",
+      "data": "https://h4rdworking.github.io/472-Final-Project/pg_other.geojson"
     }
   },
   "sprite": "https://tiles.openfreemap.org/sprites/ofm_f384/ofm",
@@ -97,6 +127,7 @@
         ["match", ["geometry-type"], ["MultiPolygon", "Polygon"], true, false],
         ["==", ["get", "class"], "residential"]
       ],
+      "layout": {"visibility": "none"},
       "paint": {
         "fill-color": "rgb(234, 234, 230)",
         "fill-opacity": [
@@ -108,22 +139,6 @@
           9,
           0.6
         ]
-      }
-    },
-    {
-      "id": "landcover_wood",
-      "type": "fill",
-      "source": "openmaptiles",
-      "source-layer": "landcover",
-      "minzoom": 10,
-      "filter": [
-        "all",
-        ["match", ["geometry-type"], ["MultiPolygon", "Polygon"], true, false],
-        ["==", ["get", "class"], "wood"]
-      ],
-      "paint": {
-        "fill-color": "rgb(220,224,220)",
-        "fill-opacity": ["interpolate", ["linear"], ["zoom"], 8, 0, 12, 1]
       }
     },
     {
@@ -141,16 +156,36 @@
       "paint": {"line-color": "hsl(195,17%,78%)"}
     },
     {
-      "id": "building",
+      "id": "pg-rural",
       "type": "fill",
-      "source": "openmaptiles",
-      "source-layer": "building",
-      "minzoom": 12,
-      "paint": {
-        "fill-antialias": true,
-        "fill-color": "rgb(234, 234, 229)",
-        "fill-outline-color": "rgb(219, 219, 218)"
-      }
+      "source": "pg-rural",
+      "layout": {"visibility": "visible"},
+      "paint": {"fill-color": "#939696"}
+    },
+    {
+      "id": "pg-residential",
+      "type": "fill",
+      "source": "pg-residential",
+      "paint": {"fill-color": "#644358"}
+    },
+    {
+      "id": "pg-commercial",
+      "type": "fill",
+      "source": "pg-commercial",
+      "paint": {"fill-color": "#939696"}
+    },
+    {
+      "id": "pg-industrial",
+      "type": "fill",
+      "source": "pg-industrial",
+      "paint": {"fill-color": "#b12127"}
+    },
+    {
+      "id": "pg-other",
+      "type": "fill",
+      "source": "pg-other",
+      "layout": {"visibility": "visible"},
+      "paint": {"fill-color": "#939696"}
     },
     {
       "id": "tunnel_motorway_casing",
@@ -397,7 +432,7 @@
       "type": "line",
       "source": "openmaptiles",
       "source-layer": "transportation",
-      "minzoom": 8,
+      "minzoom": 5,
       "filter": [
         "all",
         [
@@ -411,7 +446,7 @@
       ],
       "layout": {"line-cap": "round", "line-join": "round"},
       "paint": {
-        "line-color": "hsl(0,0%,88%)",
+        "line-color": "rgba(224, 224, 224, 0.80)",
         "line-opacity": 0.9,
         "line-width": [
           "interpolate",
@@ -447,13 +482,17 @@
           false
         ]
       ],
-      "layout": {"line-cap": "butt", "line-join": "miter"},
+      "layout": {
+        "line-cap": "butt",
+        "line-join": "miter",
+        "visibility": "visible"
+      },
       "paint": {
-        "line-color": "rgb(213, 213, 213)",
+        "line-color": "rgba(213, 213, 213, 0.80)",
         "line-dasharray": [12, 0],
         "line-width": [
           "interpolate",
-          ["exponential", 1.3],
+          ["exponential", 1.2],
           ["zoom"],
           10,
           3,
@@ -485,12 +524,16 @@
           false
         ]
       ],
-      "layout": {"line-cap": "round", "line-join": "round"},
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round",
+        "visibility": "visible"
+      },
       "paint": {
-        "line-color": "#fff",
+        "line-color": "rgba(255, 255, 255, 0.50)",
         "line-width": [
           "interpolate",
-          ["exponential", 1.3],
+          ["exponential", 1.2],
           ["zoom"],
           10,
           2,
@@ -523,7 +566,7 @@
         ]
       ],
       "layout": {"line-cap": "round", "line-join": "round"},
-      "paint": {"line-color": "hsla(0,0%,85%,0.69)", "line-width": 2}
+      "paint": {"line-color": "hsla(0,0%,85%,0.69)", "line-width": 1.8}
     },
     {
       "id": "highway_motorway_casing",
@@ -550,10 +593,10 @@
       "paint": {
         "line-color": "rgb(213, 213, 213)",
         "line-dasharray": [2, 0],
-        "line-opacity": 1,
+        "line-opacity": 0.8,
         "line-width": [
           "interpolate",
-          ["exponential", 1.4],
+          ["exponential", 1.3],
           ["zoom"],
           5.8,
           0,
@@ -598,7 +641,7 @@
         ],
         "line-width": [
           "interpolate",
-          ["exponential", 1.4],
+          ["exponential", 1.3],
           ["zoom"],
           4,
           2,
@@ -631,7 +674,7 @@
         "line-color": "hsla(0,0%,85%,0.53)",
         "line-width": [
           "interpolate",
-          ["exponential", 1.4],
+          ["exponential", 1.3],
           ["zoom"],
           4,
           2,
@@ -899,8 +942,9 @@
         ["!=", ["get", "disputed"], 1],
         ["!", ["has", "claimed_by"]]
       ],
+      "layout": {"visibility": "visible"},
       "paint": {
-        "line-color": "hsl(0,0%,70%)",
+        "line-color": "#ffffff",
         "line-dasharray": [1, 1],
         "line-width": ["interpolate", ["linear", 1], ["zoom"], 7, 1, 11, 2]
       }
@@ -917,7 +961,11 @@
         ["!=", ["get", "disputed"], 1],
         ["!", ["has", "claimed_by"]]
       ],
-      "layout": {"line-cap": "round", "line-join": "round"},
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round",
+        "visibility": "visible"
+      },
       "paint": {
         "line-color": "hsl(0,0%,70%)",
         "line-opacity": ["interpolate", ["linear"], ["zoom"], 0, 0.4, 4, 1],
@@ -934,6 +982,7 @@
         ["!=", ["get", "maritime"], 1],
         ["==", ["get", "disputed"], 1]
       ],
+      "layout": {"visibility": "visible"},
       "paint": {
         "line-color": "hsl(0,0%,70%)",
         "line-dasharray": [1, 2],
@@ -1035,6 +1084,7 @@
         "text-halo-width": 1.5
       }
     },
+    {"id": "hillshade", "type": "hillshade", "source": "elevation-tiles"},
     {
       "id": "highway-name-path",
       "type": "symbol",
@@ -1261,6 +1311,20 @@
         "text-halo-blur": 0.5,
         "text-halo-color": "#ffffff",
         "text-halo-width": 1
+      }
+    },
+    {
+      "id": "industry-points",
+      "type": "circle",
+      "source": "industry-points",
+      "layout": {"visibility": "visible"},
+      "paint": {
+        "circle-color": "#ffd000",
+        "circle-opacity": 0.8,
+        "circle-blur": 0,
+        "circle-stroke-width": 0.2,
+        "circle-stroke-color": "#847200",
+        "circle-radius": {"stops": [[6, 5], [10, 5], [11, 8.5]]}
       }
     },
     {
@@ -1578,13 +1642,6 @@
         "text-halo-color": "#fff",
         "text-halo-width": 1
       }
-    },
-    {"id": "pg-land-use", "type": "fill", "source": "pg-land-use"},
-    {
-      "id": "industry-points",
-      "type": "circle",
-      "source": "industry-points",
-      "paint": {"circle-color": "#ad4949", "circle-opacity": 0.8}
     }
   ],
   "id": "xup0nz6"
