@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Prince George Industrial Zoning</title>
+  <link href="https://cdn.jsdelivr.net/npm/maplibre-gl@6.15.0/dist/maplibre-gl.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@turf/turf@7.4.0/turf.min.js"></script>
+  <style> body { margin: 0; } 
+  #map { position: relative; width: 100%; height: 100vh; inset: 0; } 
+    
+  #legend {
+    position: fixed;
+    left: 10px;
+    top: 10px;
+    margin-top: 0px;
+    margin-left: 0px;
+    background-color:rgba(254, 255, 252, 0.8);
+    box-shadow: 0 0 0 2px rgb(0 0 0 / 10%);
+    padding: 5px;
+    border-radius: 3px;
+    font-size: 0.8rem;
+    font-family: "Trebuchet MS";
+    z-index: 1000
+  }
+  
+   </style>
+</head>
+<body>
+  <div id="map">
+    <div id="legend">
+      <div> Asthma incidence rates per 1000</div>
+      <div><span style="width: 20px; height: 15px; background-color: #fee5d970;  margin-right: 2px; display: inline-block"></span> 1.60 - 3.92</div>
+      <div><span style="width: 20px; height: 15px; background-color: #fcae9170;  margin-right: 2px; display: inline-block"></span> 3.93 - 6.24</div>
+      <div><span style="width: 20px; height: 15px; background-color: #fb6a4a70;  margin-right: 2px; display: inline-block"></span> 6.25 - 8.56</div>
+      <div><span style="width: 20px; height: 15px; background-color: #de2d2670;  margin-right: 2px; display: inline-block"></span> 8.57 - 10.88</div>
+      <div><span style="width: 20px; height: 15px; background-color: #a50f1570;  margin-right: 2px; display: inline-block"></span> 10.89 - 13.20 </div>
+      <div><span style="width: 20px; height: 15px; background-color: #730a0f70;  margin-right: 2px; display: inline-block"></span> 13.21 - 15.50</div>	
+</div>
+<script type="module">
+    import * as maplibregl from 'https://cdn.jsdelivr.net/npm/maplibre-gl@6.15.0/dist/maplibre-gl.mjs';
+   
+    const map = new maplibregl.Map({
+      container: 'map', 
+      style: 'https://h4rdworking.github.io/472-Final-Project/map3-style.json', 
+      center: [-126, 54.5], 
+      zoom: 10, 
+    })
+ 
+</script>
+</body>
+</html>
