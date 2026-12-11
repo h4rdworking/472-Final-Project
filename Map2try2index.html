@@ -82,7 +82,7 @@
       container: 'mapid',                 
       center: [-123.745, 53.5],    // [longitude, latitude]
       zoom: 4.35,
-      style: 'https://tiles.openfreemap.org/styles/positron'   // a ready-made style from OpenFreeMap
+      style: 'https://tiles.openfreemap.org/styles/fiord'   // a ready-made style from OpenFreeMap
     });  
 
     //adding BC industry points data from github 
@@ -94,9 +94,10 @@
      
         'circle-color': ['match', ['get', 'Year'], //want 'Company Name' instad of 'Year' but it doesn't work. 
                         // '2012', '#1b7837', //not binary answers 
-                         '2023', '#622A0F', //purple?
+                         '2023', '#622A0F', //dark brown
                         // '#999999',
-                        '#622A0F'],//dark brown
+                        '#BC844B'],//light brown
+	    'circle-stroke-width': 1,
         'circle-opacity': 1
       };
     
