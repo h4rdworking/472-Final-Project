@@ -57,6 +57,14 @@
         width: 100%;
         background: linear-gradient(to right, #ffffff, #000000);
     }
+    .controls {
+      position: fixed; 
+      bottom: 10px;  
+      left: 190px;
+      font-size: 0.6rem;
+      font-family: "Trebuchet MS";
+      z-index: 1000;
+    }
    </style>
 </head>
 <body>
@@ -77,6 +85,9 @@
         <h2> Year (2002-2020)</h2>
         <label id = "dataYear" for = "slider"></label>
         <input id = "slider" type = "range" min = "2002" max = "2020" step = "2" value = "2002" />
+    </div>
+    <div class = "controls">
+      <button id="asthma_on_off">Add/remove asthma layer</button>
     </div>
 </div>
 <script type="module">
@@ -194,10 +205,24 @@
       type: "fill",
       source: "CHSA",
       'source-layer': "CHSA_joined",
+      layout: {
+        "visibility": "visible"
+        },
       paint: {
         "fill-color": symbolizeIntendedField('2002'),
         "fill-opacity": ["case", ["has", "2001"], 1, 0],
         "fill-layer-opacity": 0.3}},
+    "aeroway-area");
+    
+     map.addLayer({
+      id: "ind_points",
+      type: "circle",
+      source: "industry_points",
+      paint: {
+        'circle-radius': ['interpolate', ['linear'], ['zoom'], 4, 1.8, 14, 4],
+        'circle-color': '#631125',
+        'circle-opacity': 1
+      }},
     "aeroway-area");
 
     function symbolizeIntendedField(field) {
@@ -262,6 +287,18 @@ timeslider.addEventListener('input', () => {
     )
     }
     })
+
+    const setLayerButton = document.getElementById('asthma_on_off');
+    setLayerButton.addEventListener('click', setLayerFunction);
+
+    function setLayerFunction() {
+    const isVisibile = map.getLayoutProperty('CHSA_pls', 'visibility');
+    if (isVisibile === "visible") {
+        console.log("HEY?");
+        map.setLayoutProperty('CHSA_pls', 'visibility', 'none')}
+    else {
+        map.setLayoutProperty('CHSA_pls', 'visibility', 'visible')
+    }}
   })
    
     </script>
