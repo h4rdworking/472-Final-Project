@@ -178,7 +178,11 @@
       "id": "pg-industrial",
       "type": "fill",
       "source": "pg-industrial",
-      "paint": {"fill-color": "#b12127"}
+      "paint": {"fill-color": ["match", ["get", "FutureLanduse"],
+                              "Business District, Heavy Industrial", "#701705",
+                              "Business District, Medium Industrial", "#C82909",
+                              "Business District, Light Industrial", "F87C63",
+                              "#939696"]}
     },
     {
       "id": "pg-other",
@@ -1333,6 +1337,7 @@
       "source": "openmaptiles",
       "source-layer": "place",
       "minzoom": 8,
+      "maxzoom": 8,
       "filter": [
         "match",
         ["get", "class"],
@@ -1501,7 +1506,7 @@
           11,
           18
         ],
-        "visibility": "visible"
+        "visibility": "none"
       },
       "paint": {
         "text-color": "#000",
