@@ -9,32 +9,70 @@
 <body>
 
 <script src="https://cdn.jsdelivr.net/npm/@turf/turf@7.4.0/turf.min.js"></script>
-
   
-	<style> body { overflow: hidden; } 
-	
-		.maplibregl-popup-content {
+	<style> body {height: 100%;
+                  margin: 0;
+                 overflow: hidden;} 
+            
+      .maplibregl-popup-content {
       white-space: pre-line;
 }
-		
-		#legend { position: absolute; left: 10px; bottom: 30px;
-			width: 220px; padding: 8px; background: white;  z-index: 10; }
+
+    #legend {
+    position: fixed;
+    left: 10px;
+    top: 10px;
+    width: 200px; 
+
+    margin-top: 0px;
+    margin-left: 0px;
+    background-color:rgba(254, 255, 252, 0.8);
+    box-shadow: 0 0 0 2px rgb(0 0 0 / 10%);
+    padding: 10px;
+    border-radius: 3px;
+    font-size: 1.0rem;
+    font-family: "Trebuchet MS";
+    z-index: 1000
+  }
+  
+      #legend button {
+  display: block;
+  width: 100%;
+  margin-bottom: 8px;
+}
+
+      #slider {
+        width: 100%;
+        margin-bottom: 12px;
+      }
+
 		#legend p { font-size: 11px; margin: 6px 0 0; } 
 		#controls { position: absolute; right: 10px; bottom: 30px; z-index: 10; } 
 		#map { position: absolute; inset: 0; } 
         h2, h4 {text-align: center};
+ 
+
 	</style>
 
 <div class="map-overlay top">
     <div class="map-overlay-inner">
-      
+          <div id="legend"> 
+     <div> Filter PM 2.5 By Year </div>
         <label id="year" for="slider"></label>
         <input id="slider" type="range" min="2010" max="2026" step="1" value="2010" />
+          <div> Change View </div>
+      <button id="zoomPGButton">Prince George</button>
+      <button id="zoomVanButton">Vancouver</button>
+      <button id="zoomBCButton">BC View</button>
+
+      <div><span style="width: 20px; height: 15px; background-color: #c30010;  margin-right: 2px; display: inline-block"></span> PM 2.5 Annual Average </div>
+      <div><span style="width: 20px; height: 15px; background-color: #622a0f;  margin-right: 2px; display: inline-block"></span> Industry Data Points</div>
+            
     </div>
 </div>
 
   
-  <div id="mapid" style="width: 650px; height: 700px;"></div>
+  <div id="mapid" style="width: 700px; height: 500px;"></div>
 
   <script type="module">
 
@@ -45,39 +83,37 @@
       center: [-123.745, 53.5],    // [longitude, latitude]
       zoom: 4.35,
       style: 'https://tiles.openfreemap.org/styles/positron'   // a ready-made style from OpenFreeMap
-    });
+    });  
 
     //adding BC industry points data from github 
     const url = 'https://raw.githubusercontent.com/h4rdworking/472-Final-Project/refs/heads/main/GEOS_472_Industry_points_projected.geojson'
 
-
-    
       const industryMarkerPaint = {
         // borrowed from treeMarkerPaint activity 
         'circle-radius': ['interpolate', ['linear'], ['zoom'], 13, 4, 17, 6],
      
         'circle-color': ['match', ['get', 'Year'], //want 'Company Name' instad of 'Year' but it doesn't work. 
                         // '2012', '#1b7837', //not binary answers 
-                         '2023', '#762a83', //purple?
+                         '2023', '#622A0F', //purple?
                         // '#999999',
                         '#622A0F'],//dark brown
-        'circle-opacity': 0.2
+        'circle-opacity': 1
       };
     
 
     
    const yearPM = {
         '2010': [138, 39],//
-        '2011': [63, 60],//
-        '2012': [77,70],//
-        '2013': [88,50],//
-        '2014': [102, 40],//
-        '2015': [89, 50],//
-        '2016': [84, 50],//
+        '2011': [65, 38],//
+        '2012': [77,39],//
+        '2013': [90,61],//
+        '2014': [102, 62],//
+        '2015': [89, 70],//
+        '2016': [84, 46],//
         '2017': [115, 60],//
-        '2018': [163, 80],//
-        '2019': [103, 70],//item 0 has very little data for that year, potentially skewing the data. 
-        '2020': [75, 63],//
+        '2018': [163, 65],//
+        '2019': [103, 51],//item 0 has very little data for that year, potentially skewing the data. 
+        '2020': [75, 58],//
         '2021': [91, 48],//
         '2022': [69, 58],//
         '2023': [132, 51],//
@@ -88,6 +124,25 @@
     window.map = map;
     
     map.on('load', function () {
+    
+
+      
+
+document.getElementById('zoomPGButton').addEventListener('click', () => {
+  map.flyTo({ center: [-122.745, 53.913], zoom: 10 });
+});
+
+document.getElementById('zoomVanButton').addEventListener('click', () => {
+  map.flyTo({ center: [-122.975, 49.213], zoom: 10 });
+});
+
+document.getElementById('zoomBCButton').addEventListener('click', () => {
+  map.flyTo({ center: [-123.745, 53.5], zoom: 4.35 });
+});
+
+
+
+      
 
       map.on('click', 'industry-points', onEachIndustry);
       // activates click on industry points with pop-up 
@@ -97,11 +152,11 @@
           const popup = new maplibregl.Popup();
           popup.setLngLat(e.lngLat);
           popup.setText(
-		  `Year: ${industry['Year']}
-		  Facility Name: ${industry['Facility Name']}
-		  Company Name: ${industry['Company Name']}  
-		  Total CO2 Fossil: ${industry['Total CO2 fossil']} 
-		  Grand Total Emissions Excluding CO2Bio: ${industry['Grand Total Emissions excl CO2Bio']}`); 
+            `Year: ${industry['Year']} 
+            Facility Name: ${industry['Facility Name']}
+            Company Name: ${industry['Company Name']}  
+            Total CO2 Fossil: ${industry['Total CO2 fossil']} 
+            Grand Total Emissions Excluding CO2Bio: ${industry['Grand Total Emissions excl CO2Bio']}`); 
           //COMPANY NAME, name with space requires ['x'] special format. 
          // popup.setText(industry['Facility Name']);
           popup.addTo(map);
@@ -112,7 +167,7 @@
         map.addSource('industry', {
           type: 'geojson',
           data: url,
-          attribution: 'BC Data Catalogue: Industry Data Points '
+          attribution: 'BC Data Catalogue: Industry Data Points, BC Air Quality Stations: PM 2.5 Values' 
         });
         map.addLayer({
           id: 'industry-points',
@@ -126,11 +181,11 @@
       PGmarker.addTo(map);
 
       const VANmarker = new maplibregl.Marker();
-      VANmarker.setLngLat([-122.745, 49.413]);//van
+      VANmarker.setLngLat([-122.975, 49.213]);//van
       VANmarker.addTo(map);
       
       const PGpoint = turf.point([-122.745, 53.913]); //prince george 
-      const VANpoint = turf.point([-122.745, 49.413]); //vancouver
+      const VANpoint = turf.point([-122.975, 49.213]); //vancouver
         // Open the console under the code to read the point's <GeoJSON class=""></GeoJSON>
 
         console.log(PGpoint);
@@ -139,6 +194,7 @@
         map.addSource('PGpoint', {
           type: 'geojson',
           data: PGpoint
+          
         });
         map.addLayer({
           id: 'PGpoint-circle',
@@ -158,7 +214,7 @@
           source: 'VANpoint',
           paint: { 'circle-radius': yearPM['2010'][1], 
                    'circle-color': '#c30010',
-                   'circle-opacity': 0.3},//vancouver is less saturated colour because it has a lower pm value. is this misleading? 
+                   'circle-opacity': 0.5},//vancouver is less saturated colour because it has a lower pm value. is this misleading? 
         });
       
       const yearSlider = document.getElementById('slider');//slider applies to both points 
