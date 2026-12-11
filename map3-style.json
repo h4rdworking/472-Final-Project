@@ -181,7 +181,7 @@
       "paint": {"fill-color": ["match", ["get", "FutureLanduse"],
                               "Business District, Heavy Industrial", "#701705",
                               "Business District, Medium Industrial", "#C82909",
-                              "Business District, Light Industrial", "F87C63",
+                              "Business District, Light Industrial", "#F87C63",
                               "#939696"]}
     },
     {
