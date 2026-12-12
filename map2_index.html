@@ -53,7 +53,7 @@
 #legenditem {font-size: small; text-align: left;}
 #controls { position: absolute; right: 10px; bottom: 30px; z-index: 10; } 
 #mapid { position: absolute; inset: 0; } 
-    h2, h4 {text-align: center};
+    h2, h3 {text-align: center};
 
 
 	</style>
@@ -61,7 +61,7 @@
 <div class="map-overlay top">
     <div class="map-overlay-inner">
           <div id="legend"> 
-     <h4> Filter PM2.5 By Year </h4>
+     <h3> Filter PM2.5 By Year </h3>
         <label id="year" for="slider"></label>
         <input id="slider" type="range" min="2010" max="2026" step="1" value="2010" />
           <div id="viewtitle"> View </div>
@@ -84,8 +84,8 @@
 
     const map = new maplibregl.Map({
       container: 'mapid',                 
-      center: [-123.745, 53.5],    // [longitude, latitude]
-      zoom: 4.25,
+      center: [-123.72, 53.6],    // [longitude, latitude]
+      zoom: 4.22,
       style: 'https://tiles.openfreemap.org/styles/positron'   // a ready-made style from OpenFreeMap
     });  
 
@@ -101,7 +101,9 @@
                          '2023', '#622A0F', //purple?
                         // '#999999',
                         '#622A0F'],//dark brown
-        'circle-opacity': 1
+        'circle-opacity': 1,
+        'circle-stroke-width': 0.25,
+        'circle-stroke-color': '#fff',
       };
     
     const boundary = "https://h4rdworking.github.io/472-Final-Project/BC_boundary.json"
@@ -145,9 +147,6 @@ document.getElementById('zoomBCButton').addEventListener('click', () => {
 });
 
 
-
-      
-
       map.on('click', 'industry-points', onEachIndustry);
       // activates click on industry points with pop-up 
       function onEachIndustry(e) {
@@ -155,7 +154,7 @@ document.getElementById('zoomBCButton').addEventListener('click', () => {
         if (industry['Company Name']) {
           const popup = new maplibregl.Popup();
           popup.setLngLat(e.lngLat);
-          popup.setText(
+          popup.setHTML(
             `Year: ${industry['Year']} 
             Facility Name: ${industry['Facility Name']}
             Company Name: ${industry['Company Name']}  
