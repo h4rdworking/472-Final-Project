@@ -179,10 +179,11 @@
       "type": "fill",
       "source": "pg-industrial",
       "paint": {"fill-color": ["match", ["get", "FutureLanduse"],
-                              "Business District, Heavy Industrial", "#701705",
-                              "Business District, Medium Industrial", "#C82909",
-                              "Business District, Light Industrial", "#F87C63",
-                              "#939696"]}
+                              "Business District, Heavy Industrial", "#780002",
+                              "Business District, Medium Industrial", "#a42005",
+                              "Business District, Light Industrial", "#ce472d",
+                              "#939696"],
+              "fill-outline-color": #00000000}
     },
     {
       "id": "pg-other",
@@ -1324,7 +1325,7 @@
       "layout": {"visibility": "visible"},
       "paint": {
         "circle-color": "#ffd000",
-        "circle-opacity": 0.8,
+        "circle-opacity": 1,
         "circle-blur": 0,
         "circle-stroke-width": 0.2,
         "circle-stroke-color": "#847200",
