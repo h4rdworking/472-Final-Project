@@ -20,11 +20,13 @@
     },
     "industry-points": {
       "type": "geojson",
-      "data": "https://h4rdworking.github.io/472-Final-Project/GEOS_472_Industry_points_projected.geojson"
+      "data": "https://h4rdworking.github.io/472-Final-Project/GEOS_472_Industry_points_projected.geojson",
+      "attribution": "BC Ministry of Environment"
     },
     "pg-land-use": {
       "type": "geojson",
-      "data": "https://h4rdworking.github.io/472-Final-Project/PG_future_landuse.geojson"
+      "data": "https://h4rdworking.github.io/472-Final-Project/PG_future_landuse.geojson",
+      "attribution": "City of Prince George"
     },
     "pg-commercial": {
       "type": "geojson",
@@ -50,7 +52,8 @@
       "minzoom": 0,
       "maxzoom": 14,
       "tileSize": 512,
-      "encoding": "terrarium"
+      "encoding": "terrarium",
+      "attribution": "Terrain data licensed under the Open Government Licence - Canada"
     },
     "pg-other": {
       "type": "geojson",
@@ -425,7 +428,7 @@
           "interpolate",
           ["exponential", 1.2],
           ["zoom"],
-          13,
+          15,
           1,
           20,
           10
@@ -457,7 +460,7 @@
           "interpolate",
           ["exponential", 1.55],
           ["zoom"],
-          13,
+          15,
           1.8,
           20,
           20
