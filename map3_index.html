@@ -204,6 +204,24 @@ map.on('load', async function() {
         map.setLayoutProperty('bufferlayer', 'visibility', 'visible')
     }}
 	});	
+
+	 map.on('click', 'industry-points', onEachIndustry);
+      // activates click on industry points with pop-up 
+      function onEachIndustry(e) {
+        const industry = e.features[0].properties;
+        if (industry['Company Name']) {
+          const popup = new maplibregl.Popup();
+          popup.setLngLat(e.lngLat);
+          popup.setHTML(
+            `Year: ${industry['Year']} 
+            Facility Name: ${industry['Facility Name']}
+            Company Name: ${industry['Company Name']}  
+            Total CO2 Fossil: ${industry['Total CO2 fossil']} 
+            Grand Total Emissions Excluding CO2Bio: ${industry['Grand Total Emissions excl CO2Bio']}`); 
+          //COMPANY NAME, name with space requires ['x'] special format. 
+         // popup.setText(industry['Facility Name']);
+          popup.addTo(map);
+        }}
 	
 </script>
 </body>
