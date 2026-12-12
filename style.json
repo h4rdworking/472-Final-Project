@@ -19,7 +19,8 @@
   "sources": {
     "AQ_2002": {
       "type": "raster",
-      "url": "pmtiles://https://h4rdworking.github.io/472-Final-Project/tiles_2002.pmtiles"
+      "url": "pmtiles://https://h4rdworking.github.io/472-Final-Project/tiles_2002.pmtiles",
+      "attribution": "EarthData.gov"
     },
     "AQ_2004": {
       "type": "raster",
@@ -55,7 +56,8 @@
     },
     "CHSA": {
       "type": "vector",
-      "url": "pmtiles://https://ljones47.github.io/472_final_testing/CHSA_edited.pmtiles"
+      "url": "pmtiles://https://ljones47.github.io/472_final_testing/CHSA_edited.pmtiles",
+      "attribution": "BC Community Health Data, BC Open Data"
     },
     "AQ_2018": {
       "type": "raster",
@@ -71,7 +73,8 @@
     },
     "industry_points": {
       "type": "geojson",
-      "data": "https://h4rdworking.github.io/472-Final-Project/GEOS_472_Industry_points_projected.geojson"
+      "data": "https://h4rdworking.github.io/472-Final-Project/GEOS_472_Industry_points_projected.geojson",
+      "attribution": "BC Ministry of Environment"
     }
   },
   "sprite": "https://openmaptiles.github.io/positron-gl-style/sprite",
