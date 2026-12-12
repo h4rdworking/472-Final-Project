@@ -183,7 +183,7 @@
                               "Business District, Medium Industrial", "#a42005",
                               "Business District, Light Industrial", "#ce472d",
                               "#939696"],
-              "fill-outline-color": #000000}
+              "fill-outline-color": "#00000000"}
     },
     {
       "id": "pg-other",
