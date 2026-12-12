@@ -180,7 +180,7 @@ map.on('load', async function() {
     );
 
     var industryPoints = await industryJson.json();
-	var industryBuffer = turf.buffer(industryPoints, 7500, {units: "meters"}); 
+	var industryBuffer = turf.buffer(industryPoints, 7500, {units: "meters"}); // code based from https://turfjs.org/docs/api/buffer
 	
 	map.addSource('industry-buffer', {
 		type: 'geojson',
